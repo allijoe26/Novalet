@@ -1,0 +1,268 @@
+/*
+ * Global styles and theme definitions
+ *
+ * We use CSS custom properties (variables) to define colors for the
+ * light and dark themes. When the ``.dark`` class is applied to the
+ * ``body`` element these variables override the defaults defined on
+ * ``:root``. This makes switching themes as simple as toggling the
+ * ``dark`` class.
+ */
+
+/* Light theme (default) */
+:root {
+  /* Backgrounds */
+  --bg-color: #f5f5f5;
+  --card-bg-color: #ffffff;
+  /* Text */
+  --text-color: #333333;
+  --heading-color: #222222;
+  /* Primary colours used for accents and buttons */
+  --primary-color: #4a90e2;
+  --primary-hover: #4072b8;
+  /* Secondary backgrounds such as nav bars */
+  --secondary-color: #e9eef6;
+  /* Borders */
+  --border-color: #dddddd;
+}
+
+/* Dark theme overrides */
+body.dark {
+  --bg-color: #1e1e1e;
+  --card-bg-color: #2a2a2a;
+  --text-color: #f0f0f0;
+  --heading-color: #ffffff;
+  --primary-color: #81b29a;
+  --primary-hover: #679781;
+  --secondary-color: #333333;
+  --border-color: #444444;
+}
+
+/* Global element styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: var(--secondary-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--heading-color);
+}
+
+/* Theme toggle button */
+#theme-toggle {
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#theme-toggle:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Set listing */
+.sets-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.set-card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.set-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.set-card h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  color: var(--heading-color);
+}
+
+.set-card p {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+/* Quiz section */
+#quiz-container {
+  display: none;
+}
+
+.question {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.choice-btn {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.choice-btn:hover {
+  background-color: var(--secondary-color);
+}
+
+/* Indicate selected and correct/wrong states */
+.choice-btn.correct {
+  border-color: #2ecc71;
+  background-color: rgba(46, 204, 113, 0.2);
+}
+.choice-btn.wrong {
+  border-color: #e74c3c;
+  background-color: rgba(231, 76, 60, 0.2);
+}
+
+/* Progress bar */
+.progress-container {
+  margin: 1rem 0;
+  height: 0.75rem;
+  width: 100%;
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background-color: var(--primary-color);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Next button */
+#next-btn {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#next-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Results section */
+#results {
+  display: none;
+  text-align: center;
+}
+
+#results h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--heading-color);
+}
+
+#results p {
+  font-size: 1rem;
+}
+
+#initials-input {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 60%;
+}
+
+#save-score-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#save-score-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Scoreboard */
+#scoreboard {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+#scoreboard h3 {
+  margin-bottom: 0.5rem;
+}
+
+#scoreboard ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#scoreboard li {
+  padding: 0.25rem 0;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+}
+
+#scoreboard li span {
+  font-weight: 500;
+}

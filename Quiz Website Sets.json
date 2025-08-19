@@ -1,0 +1,39 @@
+[
+  {
+    "id": "set1",
+    "title": "Sample Science Quiz",
+    "description": "A set of general science questions for testing the system.",
+    "questions": [
+      {
+        "prompt": "What planet is known as the Red Planet?",
+        "choices": [
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Mercury"
+        ],
+        "answerIndex": 1
+      },
+      {
+        "prompt": "What gas do plants absorb from the atmosphere?",
+        "choices": [
+          "Oxygen",
+          "Nitrogen",
+          "Carbon Dioxide",
+          "Hydrogen"
+        ],
+        "answerIndex": 2
+      },
+      {
+        "prompt": "What is the chemical symbol for water?",
+        "choices": [
+          "CO2",
+          "H2O",
+          "O2",
+          "NaCl"
+        ],
+        "answerIndex": 1
+      }
+    ]
+  }
+]

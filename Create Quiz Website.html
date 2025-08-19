@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header with site title and theme toggle -->
+  <header>
+    <h1>Study Buddy</h1>
+    <button id="theme-toggle" aria-label="Toggle dark or light mode">🌙</button>
+  </header>
+
+  <main>
+    <!-- Section listing available sets -->
+    <section id="sets-section">
+      <h2>Available Sets</h2>
+      <div class="sets-container" id="sets-container">
+        <!-- Cards will be injected here by script.js -->
+      </div>
+    </section>
+
+    <!-- Quiz container (hidden until a set is selected) -->
+    <section id="quiz-container">
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="question" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <button id="next-btn">Next Question</button>
+    </section>
+
+    <!-- Results and scoreboard -->
+    <section id="results">
+      <h2>Quiz Complete!</h2>
+      <p id="score-display"></p>
+      <input type="text" id="initials-input" placeholder="Enter your name or initials">
+      <button id="save-score-btn">Save Score</button>
+      <div id="scoreboard">
+        <h3>Scoreboard</h3>
+        <ol id="score-list"></ol>
+      </div>
+      <button id="return-home-btn" style="margin-top: 1rem;">Back to Sets</button>
+    </section>
+  </main>
+
+  <!--
+    Embedded fallback data
+    
+    When the site is served via the ``file://`` protocol many
+    browsers restrict cross-origin fetches of local files for
+    security reasons. To ensure the app still functions when opened
+    locally without a web server, we include the quiz sets as a
+    JSON script tag. If the AJAX request for ``sets.json`` fails
+    the script will parse this embedded JSON instead.
+  -->
+  <script id="embedded-sets" type="application/json">
+    [
+      {
+        "id": "set1",
+        "title": "Sample Science Quiz",
+        "description": "A set of general science questions for testing the system.",
+        "questions": [
+          {
+            "prompt": "What planet is known as the Red Planet?",
+            "choices": ["Venus", "Mars", "Jupiter", "Mercury"],
+            "answerIndex": 1
+          },
+          {
+            "prompt": "What gas do plants absorb from the atmosphere?",
+            "choices": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+            "answerIndex": 2
+          },
+          {
+            "prompt": "What is the chemical symbol for water?",
+            "choices": ["CO2", "H2O", "O2", "NaCl"],
+            "answerIndex": 1
+          }
+        ]
+      }
+    ]
+  </script>
+  <script src="script.js" defer></script>
+</body>
+</html>
